@@ -154,6 +154,18 @@ await describe('Mocking', () => {
     mock.reset();
     expect(mock()).toBe(1);
   });
+
+  it('should pass arguments to the implementation', () => {
+    const double = mockFn(x => x * 2);
+    expect(double(5)).toBe(10);
+  });
+
+  it('should return the implementation result even when undefined', () => {
+    let calls = 0;
+    const mock = mockFn(() => (calls++ ? undefined : 'first'));
+    mock();
+    expect(mock()).toBe(undefined);
+  });
 });
 
 await describe('Hooks', () => {

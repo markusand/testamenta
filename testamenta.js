@@ -355,7 +355,7 @@ export const mockFn = (implementation = undefined) => {
   // @ts-expect-error Function attributes are added with reset() after creation
   const mock = (...args) => {
     mock.calls.push(args);
-    mock.response = mock.implementation?.() ?? mock.response;
+    mock.response = mock.implementation ? mock.implementation(...args) : mock.response;
     return mock.response;
   };
 
