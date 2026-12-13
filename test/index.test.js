@@ -189,7 +189,7 @@ await describe('Mocking', () => {
   });
 
   it('should pass arguments to the implementation', () => {
-    const double = mockFn(x => x * 2);
+    const double = mockFn(/** @param {number} x */ x => x * 2);
     expect(double(5)).toBe(10);
   });
 
@@ -267,7 +267,7 @@ await describe('Spy', () => {
     spyOn(counter, 'get');
     expect(counter.get()).toBe(7);
 
-    class Box { constructor(v) { this.v = v; } get() { return this.v; } }
+    class Box { constructor(/** @type {number} */ v) { this.v = v; } get() { return this.v; } }
     spyOn(Box.prototype, 'get');
     expect(new Box(3).get()).toBe(3);
   });
@@ -289,6 +289,7 @@ await describe('Skip tests', () => {
   it.skip('Skip test', () => {});
 });
 
+/** @type {string[]} */
 const ran = [];
 await describe('Nested outer', async () => {
   it('before inner', () => { ran.push('before inner'); });
