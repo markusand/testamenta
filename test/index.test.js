@@ -232,6 +232,14 @@ await describe('Spy', () => {
     expect(match).not.toHaveBeenCalledWith('value');
   });
 
+  it('should rethrow errors from the spied function', () => {
+    const obj = { fail() { throw new Error('boom'); } };
+    const spy = spyOn(obj, 'fail');
+    expect(() => obj.fail()).toThrow('boom');
+    expect(spy.error).toBeObject();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
   it('should reset the spy', () => {
     match.reset();
     const result = window.matchMedia('(prefers-color-scheme: dark)');
