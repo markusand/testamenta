@@ -42,6 +42,16 @@ export namespace expect {
 }
 export function mockFn(implementation?: Function): Mock;
 export function spyOn<T>(object: T, methodName: keyof T & string): Spy;
+export type Suite = {
+    queue: Array<{
+        name: string;
+        test: Function;
+    }>;
+    beforeEach?: Function;
+    afterEach?: Function;
+    beforeAll?: Function;
+    afterAll?: Function;
+};
 export type ExcludeFirst<T> = T extends (value: any, ...rest: infer R) => boolean ? (...args: R) => boolean : never;
 /**
  * List of available matchers.
