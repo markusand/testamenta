@@ -136,11 +136,11 @@ export const describe = async (title, suite) => {
   log();
   log(`  ${title ?? '{unnamed suite}'} [${queue.length} tests]`);
 
-  beforeAll?.();
+  await beforeAll?.();
 
   for (const { name, test } of queue) {
     try {
-      const state = beforeEach?.();
+      const state = await beforeEach?.();
       await test(state);
       log(`   ✅ ${name || '{unnamed test}'}.`);
       _state.passed += 1;
@@ -148,11 +148,11 @@ export const describe = async (title, suite) => {
       _state.failed += 1;
       log(`   ❌ ${name}. ${error instanceof Error ? error.message : error}.`);
     } finally {
-      afterEach?.();
+      await afterEach?.();
     }
   }
 
-  afterAll?.();
+  await afterAll?.();
 };
 
 /**

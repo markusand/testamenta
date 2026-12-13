@@ -279,3 +279,31 @@ await describe('Nested check', () => {
     expect(ran).toContain('after inner');
   });
 });
+
+const tick = () => new Promise(resolve => setTimeout(resolve));
+let finished = false;
+
+await describe('Async hooks', () => {
+  let ready = false;
+  let cleaned = 0;
+  beforeAll(async () => { await tick(); ready = true; });
+  beforeEach(async () => { await tick(); return 10; });
+  afterEach(async () => { await tick(); cleaned += 1; });
+  afterAll(async () => { await tick(); finished = true; });
+
+  // @ts-expect-error Cannot infer state type
+  it('should await async beforeAll and beforeEach', state => {
+    expect(ready).toBe(true);
+    expect(state).toBe(10);
+  });
+
+  it('should await async afterEach', () => {
+    expect(cleaned).toBe(1);
+  });
+});
+
+await describe('Async hooks check', () => {
+  it('should await async afterAll', () => {
+    expect(finished).toBe(true);
+  });
+});
