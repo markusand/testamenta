@@ -110,6 +110,12 @@ await describe('Matchers', () => {
     expect(throwString).not.toThrow('other');
   });
 
+  it('should format failure messages', () => {
+    expect(() => expect(NaN).toBe(1)).toThrow('Expected NaN to be 1');
+    expect(() => expect(1).toBe(Infinity)).toThrow('Expected 1 to be Infinity');
+    expect(() => expect(() => {}).toThrow()).toThrow('Expected {anonymous function} to throw');
+  });
+
   it('should check errors', () => {
     const fn = () => {};
     const throwFn = () => { throw new Error('Hello world!!'); };

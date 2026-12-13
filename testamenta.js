@@ -318,10 +318,14 @@ export const expect = value => {
        * @throws {Error} - Throw an error formatted according to matcher and arguments
        */
       const error = args => {
-        const params = args.length ? JSON.stringify(args.length > 1 ? args : args[0]) : '';
-        const expectation = `${negate ? 'not ' : ''}${decamelize(name)} ${params}`;
-        const target = MATCHERS.toBeFunction(value) ? value.name : JSON.stringify(value);
-        throw new Error(`Expected ${target} ${expectation}`);
+        // only top-level NaN/Infinity/functions are formatted, nested ones still go through JSON.stringify
+        /** @type {(v: any) => string} */
+        const format = v => typeof v === 'function' ? v.name || '{anonymous function}'
+          : typeof v === 'number' || v === undefined ? String(v)
+          : JSON.stringify(v);
+        const params = args.length > 1 ? `[${args.map(format).join(',')}]` : args.length ? format(args[0]) : '';
+        const expectation = `${negate ? 'not ' : ''}${decamelize(name)} ${params}`.trim();
+        throw new Error(`Expected ${format(value)} ${expectation}`);
       };
 
       // @ts-expect-error - TBH I'm not sure how to type this
