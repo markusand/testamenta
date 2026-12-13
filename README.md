@@ -62,7 +62,7 @@ await describe('Promises', () => {
 });
 ```
 
-`beforeAll` and `afterAll` can be used to setup and clean resource for the hole test suite (tests inside `describe`).
+`beforeAll` and `afterAll` can be used to set up and clean up resources for the whole test suite (tests inside `describe`).
 
 `beforeEach` and `afterEach` can be used to setup and clean up resources before and after each test in a suite. Returned value in beforeEach is passed as parameter to all it functions.
 
@@ -83,7 +83,7 @@ await describe('Mocking', () => {
     mock(3, 4);
 
     expect(mock)
-      .toHaveBeenCalledTimes(2);
+      .toHaveBeenCalledTimes(2)
       .toHaveBeenCalledWith(1, 2);
 
     expect(openWindow).toHaveBeenCalled();
