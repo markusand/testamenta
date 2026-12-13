@@ -57,6 +57,11 @@ await describe('Matchers', () => {
     expect(new Date(2000, 1, 2)).not.toBe(new Date(2000, 1, 1));
   });
 
+  it('should not equal objects with extra keys in expected', () => {
+    expect({}).not.toBe({ a: 1 });
+    expect({ a: 1 }).not.toBe({ a: 1, b: 2 });
+  });
+
   it('should check length', () => {
     expect([1, 2, 3]).toHaveLength(3);
     expect([1, 2]).not.toHaveLength(3);

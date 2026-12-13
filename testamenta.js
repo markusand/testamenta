@@ -245,7 +245,7 @@ export const MATCHERS = {
       : toBeArray(value) && toBeArray(expected) ? toHaveLength(value, expected.length) && value.every((part, i) => toBe(part, expected[i]))
       : toBeDate(value) && toBeDate(expected) ? value.getTime() === expected.getTime()
                                                     // @ts-expect-error Object.keys(T) returns string and not keyof T
-      : toBeObject(value) && toBeObject(expected) ? Object.keys(value).every(key => toBe(value[key], expected[key]))
+      : toBeObject(value) && toBeObject(expected) ? [...new Set([...Object.keys(value), ...Object.keys(expected)])].every(key => toBe(value[key], expected[key]))
       : false;
     /* eslint-enable indent */
     /* eslint-enable multiline-ternary */
