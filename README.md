@@ -26,11 +26,11 @@ It can also be installed with [npm](https://www.npmjs.com/package/testamenta), b
 <script type="module">
   import { tests } from 'https://unpkg.com/testamenta';
 
-  tests(['utils', 'plugins'], {
-    path: new URL('.', import.meta.url).href, // path to test files
-  });
+  tests(['utils', 'plugins']);
 </script>
 ```
+
+Test files are loaded relative to the page. If they live in another folder, pass it as `path`, e.g. `tests(['utils'], { path: './tests/' })`.
 
 Create test files named as `*.test.js` to be properly loaded. Test files use a syntax similar to [Jest](https://jestjs.io/docs/en/getting-started).
 

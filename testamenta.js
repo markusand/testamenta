@@ -37,7 +37,7 @@ const _state = {
  * @param {string[]} tests - An array of test file identifiers.
  * @param {{
  *    path?: string,
- * }} options - Configuration options for the test execution.
+ * }} [options] - Configuration options. `path` is the folder of the test files, relative to the page (default: the page's folder).
  * @returns {Promise<void>} A promise that resolves when all tests have been executed.
  */
 export const tests = async (tests, options) => {
@@ -49,9 +49,11 @@ export const tests = async (tests, options) => {
   log('Running tests...');
 
   const { path = './' } = options || {};
+  // Resolve test files relative to the page, not to this module (which may be on a CDN)
+  const base = new URL(path, globalThis.document?.baseURI ?? import.meta.url);
   for (const test of tests) {
     try {
-      const src = `${path}${test}.test.js?${Date.now()}`;
+      const src = `${new URL(`${test}.test.js`, base)}?${Date.now()}`;
       await import(src);
     } catch (error) {
       log();
