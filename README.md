@@ -16,7 +16,7 @@ Lightweight, dependency-free test framework with a **Jest-like public API**. Use
 
 ## Getting Started
 
-Copy the `testamenta.js` file to your project or import it from a CDN [unpkg](http://unpkg.com/testamenta) | [jsdelivr](https://cdn.jsdelivr.net/npm/testamenta).
+Copy the `testamenta.js` file to your project or import it from a CDN [unpkg](http://unpkg.com/testamenta) | [jsdelivr](https://cdn.jsdelivr.net/npm/testamenta). A minified version is available at [jsdelivr](https://cdn.jsdelivr.net/npm/testamenta/testamenta.min.js).
 
 It can also be installed with [npm](https://www.npmjs.com/package/testamenta), but it doesn't make much sense having more complete and robust options like **Jest**.
 
