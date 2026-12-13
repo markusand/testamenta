@@ -94,6 +94,16 @@ await describe('Matchers', () => {
       .toHaveBeenCalledWith(1, 2, 3);
   });
 
+  it('should check non-Error thrown values', () => {
+    // eslint-disable-next-line no-throw-literal
+    const throwString = () => { throw 'boom'; };
+    expect(throwString).toThrow();
+    expect(throwString).toThrow('boom');
+    expect(throwString).toThrow(/bo+m/);
+    expect(throwString).toThrow(new Error('boom'));
+    expect(throwString).not.toThrow('other');
+  });
+
   it('should check errors', () => {
     const fn = () => {};
     const throwFn = () => { throw new Error('Hello world!!'); };

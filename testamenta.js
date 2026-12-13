@@ -225,9 +225,10 @@ export const MATCHERS = {
       return false; // No error thrown
     } catch (error) {
       if (expected === undefined) return true; // Any error is acceptable
-      if (typeof expected === 'string') return error.message === expected;
-      if (expected instanceof RegExp) return expected.test(error.message);
-      if (expected instanceof Error) return error.message === expected.message;
+      const message = error instanceof Error ? error.message : String(error);
+      if (typeof expected === 'string') return message === expected;
+      if (expected instanceof RegExp) return expected.test(message);
+      if (expected instanceof Error) return message === expected.message;
       throw new TypeError('Invalid expected error type');
     }
   },
