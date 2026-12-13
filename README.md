@@ -125,6 +125,6 @@ await describe('Custom matchers', () => {
 
 ## Development
 
-To run in Node, execute `npm run dev`. Test suite will run in terminal in watch mode and will update on each change.
+To run the tests in the browser, execute `npm test`. It serves the project and opens the test page; reload the page to run again after a change.
 
-To run in browser, start a [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) in VSCode.
+Alternatively, start a [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) in VSCode.
