@@ -62,6 +62,12 @@ await describe('Matchers', () => {
     expect({ a: 1 }).not.toBe({ a: 1, b: 2 });
   });
 
+  it('should equal NaN', () => {
+    expect(NaN).toBe(NaN);
+    expect([NaN]).toBe([NaN]);
+    expect(NaN).not.toBe(0);
+  });
+
   it('should not equal arrays and objects', () => {
     expect([]).not.toBe({});
     expect([1]).not.toBe({ 0: 1 });

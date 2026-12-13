@@ -244,7 +244,7 @@ export const MATCHERS = {
     const { toBe, toBeArray, toBeDate, toBeObject, toHaveLength } = MATCHERS;
     /* eslint-disable multiline-ternary */
     /* eslint-disable indent */
-    return value === expected ? true
+    return value === expected || (Number.isNaN(value) && Number.isNaN(expected)) ? true
       : toBeArray(value) && toBeArray(expected) ? toHaveLength(value, expected.length) && value.every((part, i) => toBe(part, expected[i]))
       : toBeArray(value) !== toBeArray(expected) ? false
       : toBeDate(value) && toBeDate(expected) ? value.getTime() === expected.getTime()
