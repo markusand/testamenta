@@ -470,10 +470,10 @@ export const spyOn = (object, methodName) => {
    * tracks calls, errors and arguments.
    */
   // @ts-expect-error Override the original function causes a type error
-  object[methodName] = (...args) => {
+  object[methodName] = /** @this {any} */ function(...args) {
     try {
       const executor = implementation ?? original;
-      return executor(...args);
+      return executor.apply(this, args);
     } catch (error) {
       spy.error = error instanceof Error
         ? error

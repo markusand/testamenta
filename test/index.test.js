@@ -240,6 +240,16 @@ await describe('Spy', () => {
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
+  it('should keep this in spied methods', () => {
+    const counter = { value: 7, get() { return this.value; } };
+    spyOn(counter, 'get');
+    expect(counter.get()).toBe(7);
+
+    class Box { constructor(v) { this.v = v; } get() { return this.v; } }
+    spyOn(Box.prototype, 'get');
+    expect(new Box(3).get()).toBe(3);
+  });
+
   it('should reset the spy', () => {
     match.reset();
     const result = window.matchMedia('(prefers-color-scheme: dark)');
