@@ -1,20 +1,23 @@
 /* MAIN SUITE ---------------------------------------- */
 
 /**
+ * @typedef {{
+ *    queue: Array<{ name: string, test: Function }>,
+ *    beforeEach?: Function,
+ *    afterEach?: Function,
+ *    beforeAll?: Function,
+ *    afterAll?: Function,
+ * }} Suite
+ */
+
+/**
  * Stores the state of the test execution.
  * @type {{
  *    passed: number,
  *    failed: number,
  *    skippedSuites: number,
  *    skippedTests: number,
- *    suites: Map<string, {
- *      queue: Array<{ name: string, test: Function }>,
- *      beforeEach?: Function,
- *      afterEach?: Function,
- *      beforeAll?: Function,
- *      afterAll?: Function,
- *    }>,
- *    currentSuite: string | null,
+ *    currentSuite: Suite | null,
  * }}
  */
 const _state = {
@@ -22,7 +25,6 @@ const _state = {
   failed: 0,
   skippedSuites: 0,
   skippedTests: 0,
-  suites: new Map(),
   currentSuite: null,
 };
 
@@ -69,8 +71,7 @@ export const tests = async (tests, options) => {
  * @param {Function} fn - The function to execute.
  */
 export const beforeAll = fn => {
-  const suite = _state.currentSuite && _state.suites.get(_state.currentSuite);
-  if (suite) suite.beforeAll = fn;
+  if (_state.currentSuite) _state.currentSuite.beforeAll = fn;
 };
 
 /**
@@ -78,8 +79,7 @@ export const beforeAll = fn => {
  * @param {Function} fn - The function to execute.
  */
 export const afterAll = fn => {
-  const suite = _state.currentSuite && _state.suites.get(_state.currentSuite);
-  if (suite) suite.afterAll = fn;
+  if (_state.currentSuite) _state.currentSuite.afterAll = fn;
 };
 
 /**
@@ -87,8 +87,7 @@ export const afterAll = fn => {
  * @param {Function} fn - The function to execute.
  */
 export const beforeEach = fn => {
-  const suite = _state.currentSuite && _state.suites.get(_state.currentSuite);
-  if (suite) suite.beforeEach = fn;
+  if (_state.currentSuite) _state.currentSuite.beforeEach = fn;
 };
 
 /**
@@ -96,8 +95,7 @@ export const beforeEach = fn => {
  * @param {Function} fn - The function to execute.
  */
 export const afterEach = fn => {
-  const suite = _state.currentSuite && _state.suites.get(_state.currentSuite);
-  if (suite) suite.afterEach = fn;
+  if (_state.currentSuite) _state.currentSuite.afterEach = fn;
 };
 
 /**
@@ -106,8 +104,7 @@ export const afterEach = fn => {
  * @param {Function} test - The test function.
  */
 export const it = (name, test) => {
-  const suite = _state.currentSuite && _state.suites.get(_state.currentSuite);
-  if (suite) suite.queue.push({ name, test });
+  if (_state.currentSuite) _state.currentSuite.queue.push({ name, test });
 };
 
 /**
@@ -123,12 +120,18 @@ it.skip = (_name, _test) => { _state.skippedTests += 1; };
  * @returns {Promise<void>} A promise that resolves when the suite has been executed.
  */
 export const describe = async (title, suite) => {
-  _state.suites.set(title, { queue: [] });
-  _state.currentSuite = title;
+  const parent = _state.currentSuite;
+  /** @type {Suite} */
+  const current = { queue: [] };
+  _state.currentSuite = current;
 
-  await suite();
+  try {
+    await suite();
+  } finally {
+    _state.currentSuite = parent;
+  }
 
-  const { queue = [], beforeAll, afterEach, beforeEach, afterAll } = _state.suites.get(title) ?? {};
+  const { queue, beforeAll, afterEach, beforeEach, afterAll } = current;
 
   log();
   log(`  ${title ?? '{unnamed suite}'} [${queue.length} tests]`);
@@ -150,9 +153,6 @@ export const describe = async (title, suite) => {
   }
 
   afterAll?.();
-
-  _state.currentSuite = null;
-  _state.suites.delete(title);
 };
 
 /**

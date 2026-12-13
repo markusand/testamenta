@@ -266,3 +266,16 @@ await describe('Skip tests', () => {
   it.skip('Skip test', () => {});
   it.skip('Skip test', () => {});
 });
+
+const ran = [];
+await describe('Nested outer', async () => {
+  it('before inner', () => { ran.push('before inner'); });
+  await describe('Nested inner', () => { it('inner', () => { ran.push('inner'); }); });
+  it('after inner', () => { ran.push('after inner'); });
+});
+
+await describe('Nested check', () => {
+  it('should run outer tests declared after a nested suite', () => {
+    expect(ran).toContain('after inner');
+  });
+});
