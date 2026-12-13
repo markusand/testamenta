@@ -43,6 +43,8 @@ const _state = {
 export const tests = async (tests, options) => {
   _state.passed = 0;
   _state.failed = 0;
+  _state.skippedSuites = 0;
+  _state.skippedTests = 0;
 
   log('Running tests...');
 
