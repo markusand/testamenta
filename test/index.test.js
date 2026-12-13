@@ -62,6 +62,12 @@ await describe('Matchers', () => {
     expect({ a: 1 }).not.toBe({ a: 1, b: 2 });
   });
 
+  it('should not equal arrays and objects', () => {
+    expect([]).not.toBe({});
+    expect([1]).not.toBe({ 0: 1 });
+    expect({ 0: 1 }).not.toBe([1]);
+  });
+
   it('should check length', () => {
     expect([1, 2, 3]).toHaveLength(3);
     expect([1, 2]).not.toHaveLength(3);
