@@ -193,7 +193,7 @@ const log = (msg = ' ') => {
  * @satisfies {Record<string, MatcherBuilder>}
  */
 export const MATCHERS = {
-  /** @type {(value: unknown) => value is true} - Checks if a value is truthy. */
+  /** @type {(value: unknown) => boolean} - Checks if a value is truthy. */
   toBeTruthy: value => !!value,
 
   /** @type {(value: unknown) => value is boolean} - Checks if a value is a boolean. */
@@ -320,9 +320,11 @@ export const expect = value => {
       const error = args => {
         // only top-level NaN/Infinity/functions are formatted, nested ones still go through JSON.stringify
         /** @type {(v: any) => string} */
-        const format = v => typeof v === 'function' ? v.name || '{anonymous function}'
-          : typeof v === 'number' || v === undefined ? String(v)
-          : JSON.stringify(v);
+        const format = v => {
+          if (typeof v === 'function') return v.name || '{anonymous function}';
+          if (typeof v === 'number' || v === undefined) return String(v);
+          return JSON.stringify(v);
+        };
         const params = args.length > 1 ? `[${args.map(format).join(',')}]` : args.length ? format(args[0]) : '';
         const expectation = `${negate ? 'not ' : ''}${decamelize(name)} ${params}`.trim();
         throw new Error(`Expected ${format(value)} ${expectation}`);
