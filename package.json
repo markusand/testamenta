@@ -9,7 +9,6 @@
     "testamenta.d.ts"
   ],
   "scripts": {
-    "dev": "node --watch test/test.js",
     "test": "http-server -c-1 -o /test/",
     "lint": "eslint .",
     "build:types": "tsc --allowJs -d --emitDeclarationOnly testamenta.js"
