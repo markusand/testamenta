@@ -34,19 +34,14 @@ const _state = {
  * asynchronously and logs any errors that occur during the loading of tests.
  * Provides a summary of test results, including the number of tests passed, failed,
  * and skipped.
- * @param {string[]} tests - An array of test file identifiers.
+ * @param {string[]} [tests] - An array of test file identifiers. Omit it to only print the summary of suites already run in the page.
  * @param {{
  *    path?: string,
  * }} [options] - Configuration options. `path` is the folder of the test files, relative to the page (default: the page's folder).
  * @returns {Promise<void>} A promise that resolves when all tests have been executed.
  */
-export const tests = async (tests, options) => {
-  _state.passed = 0;
-  _state.failed = 0;
-  _state.skippedSuites = 0;
-  _state.skippedTests = 0;
-
-  log('Running tests...');
+export const tests = async (tests = [], options) => {
+  if (tests.length) log('Running tests...');
 
   const { path = './' } = options || {};
   // Resolve test files relative to the page, not to this module (which may be on a CDN)
@@ -68,6 +63,12 @@ export const tests = async (tests, options) => {
   if (_state.skippedTests) log(`⚠️ ${_state.skippedTests} tests skipped.`);
   log(`✅ ${_state.passed} tests passed. ${!_state.failed ? '🎉' : ''}`);
   if (_state.failed) log(`❌ ${_state.failed} tests failed.`);
+
+  // Reset after the summary, so suites run before a bare `tests()` call are counted
+  _state.passed = 0;
+  _state.failed = 0;
+  _state.skippedSuites = 0;
+  _state.skippedTests = 0;
 };
 
 /**

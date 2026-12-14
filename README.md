@@ -32,6 +32,20 @@ It can also be installed with [npm](https://www.npmjs.com/package/testamenta), b
 
 Test files are loaded relative to the page. If they live in another folder, pass it as `path`, e.g. `tests(['utils'], { path: './tests/' })`.
 
+Tests can also live in the page itself. Await the suites, then call `tests()` with no arguments to print the summary.
+
+```html
+<script type="module">
+  import { tests, describe, it, expect } from 'https://unpkg.com/testamenta';
+
+  await describe('Math operations', () => {
+    it('should add two numbers', () => expect(1 + 2).toBe(3));
+  });
+
+  tests();
+</script>
+```
+
 Create test files named as `*.test.js` to be properly loaded. Test files use a syntax similar to [Jest](https://jestjs.io/docs/en/getting-started).
 
 > [!WARNING]

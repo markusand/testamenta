@@ -1,4 +1,4 @@
-export function tests(tests: string[], options?: {
+export function tests(tests?: string[], options?: {
     path?: string;
 }): Promise<void>;
 export function beforeAll(fn: Function): void;
